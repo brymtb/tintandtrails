@@ -1,5 +1,5 @@
 ---
-// This is the "Server Side" fence. We don't need any logic right now.
+// No server-side logic needed for this simple page.
 ---
 
 <html lang="en">
@@ -8,52 +8,184 @@
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Tint and Trails</title>
+		<title>Tint & Trails | Dirty Bike, Clean Car</title>
 		
         <style>
+            /* Reset & Global Styles */
+            * { box-sizing: border-box; margin: 0; padding: 0; }
+
             body {
-                background-color: #f4f4f5; /* Light grey background */
-                font-family: sans-serif;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                /* Background Image - The "Clean Car" PPF Shot */
+                background-image: url('/background.jpg');
+                background-size: cover;
+                background-position: center;
+                /* A dark overlay to make sure text pops over the photo */
+                background-color: #111; 
+                color: white;
+            }
+
+            /* The Glassmorphic Card - The "Tint" Vibe */
+            .glass-card {
+                display: flex;
+                flex-direction: column;
+                /* This creates the Tint/Glass look */
+                background: rgba(20, 20, 20, 0.65); 
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+                border-radius: 24px;
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                padding: 3rem;
+                max-width: 900px;
+                width: 90%;
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            }
+
+            /* Desktop Layout */
+            @media (min-width: 768px) {
+                .glass-card {
+                    flex-direction: row;
+                    gap: 4rem;
+                    align-items: center;
+                }
+                .profile-section {
+                    border-right: 1px solid rgba(255, 255, 255, 0.1);
+                    padding-right: 4rem;
+                    min-width: 280px;
+                    text-align: right;
+                }
+                .content-section {
+                    text-align: left;
+                }
+            }
+
+            /* Profile Section Styling */
+            .profile-section {
                 display: flex;
                 flex-direction: column;
                 align-items: center;
-                justify-content: center;
-                height: 100vh; /* Full viewport height */
-                margin: 0;
-                text-align: center;
-            }
-            .container {
-                padding: 2rem;
-            }
-            img {
-                max-width: 200px; /* Keep logo from being huge */
                 margin-bottom: 2rem;
             }
+
+            @media (min-width: 768px) {
+                .profile-section { align-items: flex-end; margin-bottom: 0; }
+            }
+
+            .profile-img {
+                width: 130px;
+                height: 130px;
+                border-radius: 50%;
+                object-fit: cover;
+                margin-bottom: 1rem;
+                border: 3px solid rgba(255, 255, 255, 0.8);
+                box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            }
+
             h1 {
-                color: #333;
-                font-size: 1.5rem;
-                margin-bottom: 0.5rem;
+                font-size: 2.2rem;
+                font-weight: 800;
+                letter-spacing: -1px;
+                text-transform: uppercase;
+                margin-bottom: 0.2rem;
+                background: linear-gradient(to right, #fff, #bbb);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
             }
-            a {
-                color: #0b6f9e; /* Blue/bike color */
+
+            .tagline {
+                font-size: 1rem;
+                color: #aaa;
+                font-weight: 500;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+            }
+
+            /* Content Section Styling */
+            .content-section {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+                margin-bottom: 1rem;
+                color: #fff;
+                font-weight: 600;
+            }
+
+            p {
+                line-height: 1.7;
+                margin-bottom: 2rem;
+                color: #d4d4d4;
+                font-size: 1.05rem;
+            }
+
+            /* Social Buttons */
+            .social-links {
+                display: flex;
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+
+            @media (max-width: 767px) {
+                .social-links { justify-content: center; }
+                .content-section { text-align: center; }
+            }
+
+            .social-btn {
+                display: flex;
+                align-items: center;
+                gap: 0.6rem;
+                background: rgba(255, 255, 255, 0.08);
+                padding: 0.8rem 1.5rem;
+                border-radius: 50px;
                 text-decoration: none;
-                font-weight: bold;
+                color: white;
+                font-weight: 600;
+                transition: all 0.3s ease;
+                border: 1px solid rgba(255, 255, 255, 0.1);
             }
-            a:hover {
-                text-decoration: underline;
+
+            .social-btn:hover {
+                background: rgba(255, 255, 255, 0.2);
+                transform: translateY(-2px);
+                border-color: rgba(255, 255, 255, 0.3);
             }
         </style>
 	</head>
 	<body>
-        <div class="container">
-            <img src="/logo.png" alt="Tint and Trails Logo" />
+        <div class="glass-card">
+            <div class="profile-section">
+                <img src="/logo.png" alt="Tint and Trails Logo" class="profile-img" />
+                <h1>Tint & Trails</h1>
+                <span class="tagline">Dirty Bike. Clean Car.</span>
+            </div>
 
-            <h1>Portfolio coming soon, shred on!</h1>
-            <p>
-                Follow the 
-                <a href="https://instagram.com/tintandtrails">@tintandtrails</a> 
-                adventure!
-            </p>
+            <div class="content-section">
+                <h2>The Daily Grind, Redefined.</h2>
+                <p>
+                    I'm Bryan. My commute isn't paved. I ride aggressive singletrack MTB trails to my job as a high-end Automotive Restyler. 
+                    <br><br>
+                    Follow the daily contrast of technical endurance cycling and precision PPF & Tint work. High energy, technical skill, and the pursuit of perfection—on the trail and in the bay.
+                </p>
+                
+                <div class="social-links">
+                    <a href="https://instagram.com/tintandtrails" target="_blank" class="social-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        Instagram
+                    </a>
+
+                    <a href="#" class="social-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+                        Watch Now
+                    </a>
+                </div>
+            </div>
         </div>
 	</body>
 </html>
